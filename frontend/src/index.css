@@ -1,0 +1,137 @@
+/* ── Design tokens ──────────────────────────────────────── */
+:root {
+  --bg-primary:       #ffffff;
+  --bg-secondary:     #f7f8fa;
+  --bg-sidebar:       #0f1117;
+  --text-primary:     #1a1d23;
+  --text-secondary:   #5a6072;
+  --text-tertiary:    #9aa0b0;
+  --border-primary:   #e2e5ec;
+  --border-secondary: #cdd1db;
+  --border-tertiary:  #eceef2;
+  --accent:           #378ADD;
+  --accent-hover:     #2568b8;
+  --radius-sm:        6px;
+  --radius-md:        10px;
+  --radius-lg:        14px;
+  --shadow-sm:        0 1px 3px rgba(0,0,0,.06);
+  --shadow-md:        0 4px 12px rgba(0,0,0,.08);
+  --font-sans:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:        'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+  --sidebar-w:        228px;
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+body { font-family: var(--font-sans); background: var(--bg-secondary); color: var(--text-primary); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased }
+a { color: var(--accent); text-decoration: none }
+a:hover { text-decoration: underline }
+input, select, textarea { font-family: inherit; font-size: 13px; padding: 7px 11px; border: 0.5px solid var(--border-secondary); border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none; transition: border-color .15s }
+input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(55,138,221,.12) }
+button { font-family: inherit; cursor: pointer; font-size: 13px; border-radius: var(--radius-sm); border: none; transition: all .15s }
+
+/* ── Layout ─────────────────────────────────────────────── */
+.app-layout { display: flex; min-height: 100vh }
+.main-content { flex: 1; margin-left: var(--sidebar-w); overflow-x: hidden }
+.page { padding: 28px 32px; max-width: 1400px }
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; flex-wrap: wrap }
+.page-title { font-size: 20px; font-weight: 600; color: var(--text-primary) }
+.page-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px }
+
+/* ── Sidebar ────────────────────────────────────────────── */
+.sidebar { width: var(--sidebar-w); background: var(--bg-sidebar); position: fixed; top: 0; left: 0; height: 100vh; display: flex; flex-direction: column; z-index: 100 }
+.sidebar-logo { display: flex; align-items: center; gap: 10px; padding: 20px 16px 14px; border-bottom: 0.5px solid rgba(255,255,255,.08); color: #fff }
+.sidebar-nav { flex: 1; padding: 10px 8px; overflow-y: auto }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--radius-sm); color: rgba(255,255,255,.6); font-size: 13px; margin-bottom: 2px; transition: all .15s; text-decoration: none }
+.nav-item:hover { background: rgba(255,255,255,.07); color: rgba(255,255,255,.9); text-decoration: none }
+.nav-item.active { background: rgba(55,138,221,.2); color: #71b4f5 }
+.nav-icon { width: 18px; text-align: center; font-size: 15px }
+.nav-label { flex: 1 }
+.nav-count { font-size: 11px; background: rgba(255,255,255,.12); padding: 1px 7px; border-radius: 10px; font-weight: 500 }
+.nav-count.red   { background: rgba(226,75,74,.25); color: #f87171 }
+.nav-count.amber { background: rgba(239,159,39,.25); color: #fbbf24 }
+.sidebar-footer { padding: 12px 12px 16px; border-top: 0.5px solid rgba(255,255,255,.08) }
+.user-chip { display: flex; align-items: center; gap: 10px }
+.user-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0 }
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn-primary { background: var(--accent); color: #fff; padding: 8px 16px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover) }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed }
+.btn-outline { background: transparent; color: var(--text-secondary); border: 0.5px solid var(--border-secondary); padding: 7px 14px }
+.btn-outline:hover:not(:disabled) { background: var(--bg-secondary); border-color: var(--border-primary) }
+.btn-outline:disabled { opacity: .5; cursor: not-allowed }
+.btn-ghost { background: transparent; border: none; color: var(--text-tertiary); padding: 6px 10px }
+.btn-ghost:hover { color: var(--text-secondary); background: var(--bg-secondary) }
+
+/* ── Cards ──────────────────────────────────────────────── */
+.card { background: var(--bg-primary); border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-md); padding: 18px 20px; box-shadow: var(--shadow-sm) }
+.card-title { font-size: 14px; font-weight: 600; color: var(--text-primary) }
+
+/* ── Stat cards ─────────────────────────────────────────── */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px }
+.stat-card { background: var(--bg-primary); border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm) }
+.stat-label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px }
+.stat-value { display: block; font-size: 28px; font-weight: 500; line-height: 1.1 }
+.stat-sub { display: block; font-size: 11px; color: var(--text-tertiary); margin-top: 4px }
+
+/* ── Charts ─────────────────────────────────────────────── */
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px }
+
+/* ── Badges ─────────────────────────────────────────────── */
+.badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; white-space: nowrap; background: #E6F1FB; color: #185FA5; border: 0.5px solid #378ADD }
+
+/* ── Tables ─────────────────────────────────────────────── */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px }
+.data-table th { padding: 9px 12px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-secondary); border-bottom: 0.5px solid var(--border-primary); white-space: nowrap; background: var(--bg-secondary); text-transform: uppercase; letter-spacing: .03em }
+.data-table td { padding: 9px 12px; border-bottom: 0.5px solid var(--border-tertiary); vertical-align: middle }
+.data-table tr:hover td { background: var(--bg-secondary) }
+.data-table tr.selected td { background: #EDF4FD }
+.issue-key { color: var(--accent); font-weight: 600; font-family: var(--font-mono); font-size: 12px }
+.summary-cell { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.table-toolbar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center }
+.search-input { flex: 1; min-width: 180px }
+.issue-table-wrap { }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 0; font-size: 13px; color: var(--text-secondary) }
+
+/* ── Auth pages ─────────────────────────────────────────── */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg-sidebar) }
+.auth-card { background: var(--bg-primary); border-radius: var(--radius-lg); padding: 36px 32px; width: 100%; max-width: 400px; box-shadow: var(--shadow-md) }
+.auth-logo { text-align: center; margin-bottom: 24px }
+.auth-logo h1 { font-size: 22px; font-weight: 600; margin-top: 8px }
+.auth-logo p { font-size: 13px; color: var(--text-secondary); margin-top: 4px }
+.form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px }
+.form-group label { font-size: 12px; font-weight: 500; color: var(--text-secondary) }
+
+/* ── Analysis layout ────────────────────────────────────── */
+.analysis-layout { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start }
+.session-list { background: var(--bg-primary); border: 0.5px solid var(--border-tertiary); border-radius: var(--radius-md); padding: 16px; position: sticky; top: 20px }
+.session-item { padding: 10px 12px; border-radius: var(--radius-sm); cursor: pointer; margin-bottom: 4px; border: 0.5px solid transparent }
+.session-item:hover { background: var(--bg-secondary) }
+.session-item.active { background: #EDF4FD; border-color: var(--accent) }
+.session-meta-bar { font-size: 12px; color: var(--text-secondary); background: var(--bg-secondary); padding: 8px 14px; border-radius: var(--radius-sm); margin-bottom: 4px; display: flex; gap: 8px; flex-wrap: wrap }
+.analysis-main { min-width: 0 }
+
+/* ── Status dots ────────────────────────────────────────── */
+.status-dot { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500 }
+.status-dot.done    { background: #EAF3DE; color: #3B6D11 }
+.status-dot.running { background: #FAEEDA; color: #854F0B }
+.status-dot.error   { background: #FCEBEB; color: #A32D2D }
+.status-dot.pending { background: #E6F1FB; color: #185FA5 }
+
+/* ── Session rows ───────────────────────────────────────── */
+.session-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); cursor: pointer; border-bottom: 0.5px solid var(--border-tertiary) }
+.session-row:hover { background: var(--bg-secondary) }
+.session-row:last-child { border-bottom: none }
+
+/* ── Spinner ────────────────────────────────────────────── */
+.spinner { border: 2px solid var(--border-secondary); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; display: inline-block }
+@keyframes spin { to { transform: rotate(360deg) } }
+
+/* ── Empty state ────────────────────────────────────────── */
+.empty-state { text-align: center; padding: 60px 24px; color: var(--text-secondary) }
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px }
+::-webkit-scrollbar-track { background: transparent }
+::-webkit-scrollbar-thumb { background: var(--border-secondary); border-radius: 3px }

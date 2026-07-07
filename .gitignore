@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+backend/.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Temp / debug scripts
+test_startup.py
+test_startup_result.txt
+check_schema.py
+check_schema_result.txt
+launch_backend.py
+start_backend.bat
+START_BACKEND.bat
+backend_run.log
+
+# Secrets — NEVER COMMIT
+backend/.env
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env.local
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+uvicorn.log
